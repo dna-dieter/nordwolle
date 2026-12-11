@@ -9,18 +9,32 @@
 <meta property="og:description" content="Natürlich. Robust. Made in Germany.">
 <meta property="og:image" content="images/nordwolle.jpg">
 <style>
-  html, body { margin: 0; height: 100%; background: #2b2f33; }
+  :root { --cream:#f4efe4; --ink:#2b2f33; --sand:#c9b896; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; color: var(--cream); background: var(--ink); }
   .hero {
-    min-height: 100vh;
-    background: #2b2f33 url("images/nordwolle.jpg") center / cover no-repeat;
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+    padding: 12vh 1.5rem 6vh; text-align: center;
+    background:
+      linear-gradient(to bottom, rgba(30,35,40,.45), rgba(30,35,40,.05) 45%, rgba(30,35,40,.35)),
+      url("images/nordwolle.jpg") center bottom / cover no-repeat,
+      linear-gradient(to bottom, #6f7a82 0%, #a7aeb0 45%, #c9b896 80%, #a8946f 100%);
   }
-  @media (min-width: 900px) {
-    body { display: flex; justify-content: center; }
-    .hero { width: min(540px, 100%); background-size: contain; background-color: #2b2f33; }
-  }
+  h1 { font-weight: 300; letter-spacing: .28em; font-size: clamp(2rem, 7vw, 4.5rem); margin: 0; padding-left: .28em; }
+  .wave { width: min(260px, 60vw); margin: 1.2rem 0 1.4rem; }
+  .claim { letter-spacing: .18em; font-size: clamp(.75rem, 2.2vw, 1.05rem); margin: 0; }
+  footer { background: var(--ink); text-align: center; padding: 1.5rem; font-size: .8rem; color: var(--sand); letter-spacing: .1em; }
 </style>
 </head>
 <body>
-  <main class="hero" role="img" aria-label="NORDWOLLE: Frau mit Rucksack und Schaf in den Dünen an der Ostsee"></main>
+  <main class="hero">
+    <h1>NORDWOLLE</h1>
+    <svg class="wave" viewBox="0 0 260 24" fill="none" stroke="#f4efe4" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 14 C 50 2, 90 22, 130 12 S 210 6, 256 10"/>
+    </svg>
+    <p class="claim">NATÜRLICH. ROBUST. MADE IN GERMANY.</p>
+  </main>
+  <footer>© NORDWOLLE</footer>
 </body>
 </html>
